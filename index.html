@@ -60,22 +60,59 @@
 </head>
 
 <body>
-    <form>
+
+    <form id="studentForm">
         <h1>Student Information</h1>
 
         <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" required>
 
         <label for="roll">Roll Number:</label>
-        <input type="text" id="roll" name="roll">
+        <input type="text" id="roll" name="roll" required>
 
-        <label for="class">Class:</label>
-        <input type="text" id="class" name="class">
+        <label for="className">Class:</label>
+        <input type="text" id="className" name="className" required>
 
         <label for="hobby">Hobby:</label>
-        <input type="text" id="hobby" name="hobby">
+        <input type="text" id="hobby" name="hobby" required>
 
         <button type="submit">Submit</button>
     </form>
+
+    <script>
+        document.getElementById("studentForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const formData = {
+                name: document.getElementById("name").value,
+                roll: document.getElementById("roll").value,
+                className: document.getElementById("className").value,
+                hobby: document.getElementById("hobby").value
+            };
+
+            try {
+                const response = await fetch("/api/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert("Form submitted successfully!");
+                    document.getElementById("studentForm").reset();
+                } else {
+                    alert("Error: " + result.message);
+                }
+
+            } catch (error) {
+                alert("Something went wrong. Please try again.");
+            }
+        });
+    </script>
+
 </body>
 </html>
